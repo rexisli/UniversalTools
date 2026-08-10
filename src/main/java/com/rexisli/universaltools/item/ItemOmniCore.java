@@ -3,6 +3,7 @@ package com.rexisli.universaltools.item;
 import com.google.common.collect.Multimap;
 import com.rexisli.universaltools.OmniCoreHelper;
 import com.rexisli.universaltools.Tags;
+import com.rexisli.universaltools.handler.MagnetHandler;
 import com.rexisli.universaltools.init.ModCreativeTabs;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDirt;
@@ -37,6 +38,9 @@ public class ItemOmniCore extends Item {
     /** 工具能力冲突时的优先级:剪刀 > 锄 > 锹 > 斧(同时开启多个时只生效一个) */
     private static final String[] TOOL_PRIORITY = {"shears", "hoe", "shovel", "axe"};
 
+    /** 流动彩虹颜色表(红橙黄绿青蓝紫) */
+    private static final String[] RAINBOW_COLORS = {"\u00A7c", "\u00A76", "\u00A7e", "\u00A7a", "\u00A7b", "\u00A79", "\u00A7d"};
+
     public ItemOmniCore() {
         setRegistryName(Tags.MOD_ID, "omncore");
         setTranslationKey(Tags.MOD_ID + ".omncore");
@@ -48,6 +52,22 @@ public class ItemOmniCore extends Item {
     @Override public boolean isDamageable() { return false; }
     @Override public boolean isEnchantable(ItemStack stack) { return false; }
     @Override public boolean getIsRepairable(ItemStack toRepair, ItemStack repair) { return false; }
+
+    /**
+     * 物品名称显示为不断流动的彩虹色:
+     * 每 50ms 颜色整体偏移一格,颜色沿名称循环流动(纯显示效果)。
+     */
+    @Override
+    public String getItemStackDisplayName(ItemStack stack) {
+        String name = super.getItemStackDisplayName(stack);
+        if (name.isEmpty()) return name;
+        int offset = (int) ((System.currentTimeMillis() / 50) % RAINBOW_COLORS.length);
+        StringBuilder sb = new StringBuilder(name.length() * 3);
+        for (int i = 0; i < name.length(); i++) {
+            sb.append(RAINBOW_COLORS[(offset + i) % RAINBOW_COLORS.length]).append(name.charAt(i));
+        }
+        return sb.toString();
+    }
 
     @Override
     public boolean canDestroyBlockInCreative(World world, BlockPos pos, ItemStack stack, EntityPlayer player) {
@@ -119,8 +139,6 @@ public class ItemOmniCore extends Item {
                 + ": " + TextFormatting.WHITE + String.format("%.1f", OmniCoreHelper.getDamage(stack)));
         t.add(TextFormatting.GRAY + net.minecraft.client.resources.I18n.format("omncore.tooltip.speed")
                 + ": " + TextFormatting.WHITE + String.format("%.1f", OmniCoreHelper.getAttackSpeed(stack)));
-        float dig = OmniCoreHelper.getDigSpeed(stack);
-        t.add(TextFormatting.GRAY + "Dig: " + TextFormatting.WHITE + (dig == 0 ? "Instant" : String.format("%.1fs", dig)));
         if (OmniCoreHelper.isKeepOnDeath(stack))
             t.add(TextFormatting.GOLD + net.minecraft.client.resources.I18n.format("omncore.tooltip.keep"));
         if (OmniCoreHelper.isMagnetEnabled(stack))
@@ -213,6 +231,8 @@ public class ItemOmniCore extends Item {
 
         if (!player.world.isRemote) {
             sheep.setSheared(true);
+            // 先记录羊毛产生位置,生成的羊毛视为神核引起的掉落,供"存入"收集
+            MagnetHandler.recordDropOrigin(player.world, new BlockPos(sheep.posX, sheep.posY, sheep.posZ), player);
             int count = 1 + sheep.getRNG().nextInt(3);
             for (int i = 0; i < count; i++) {
                 EntityItem item = sheep.entityDropItem(

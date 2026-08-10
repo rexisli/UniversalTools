@@ -1,6 +1,7 @@
 package com.rexisli.universaltools.network;
 
 import com.rexisli.universaltools.OmniCoreHelper;
+import com.rexisli.universaltools.handler.MagnetHandler;
 import com.rexisli.universaltools.item.ItemOmniCore;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.block.state.IBlockState;
@@ -56,6 +57,8 @@ public class PacketBreakBlock implements IMessage {
                 IBlockState state = player.world.getBlockState(msg.pos);
                 if (state.getBlockHardness(player.world, msg.pos) >= 0) return;
 
+                // destroyBlock 不走 BreakEvent,手动记录掉落来源,供"存入"收集
+                MagnetHandler.recordDropOrigin(player.world, msg.pos, player);
                 player.world.destroyBlock(msg.pos, true);
             });
             return null;
