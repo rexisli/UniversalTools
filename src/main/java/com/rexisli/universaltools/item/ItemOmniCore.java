@@ -226,9 +226,8 @@ public class ItemOmniCore extends Item {
     }
 
     /**
-     * 左键破坏时的完整获取拦截(服务端 tryBreakBlock 钩子):
+     * 左键破坏时的完整获取拦截(服务端 tryHarvestBlock 钩子):
      * - 剪刀:树叶/藤蔓/蜘蛛网以方块形式完整掉落(原版剪刀行为)
-     * - IC2(工业时代2)/ActuallyAdditions 方块:完整方块掉落
      * 命中时返回 true 取消原版破坏流程。
      */
     @Override
@@ -242,13 +241,6 @@ public class ItemOmniCore extends Item {
                 player.world.setBlockToAir(pos);
                 return true;
             }
-        }
-
-        String cls = block.getClass().getName();
-        if (cls.startsWith("ic2.core.block") || cls.startsWith("de.ellpeck.actuallyadditions")) {
-            Block.spawnAsEntity(player.world, pos, new ItemStack(Item.getItemFromBlock(block), 1, block.damageDropped(state)));
-            player.world.setBlockToAir(pos);
-            return true;
         }
         return false;
     }
