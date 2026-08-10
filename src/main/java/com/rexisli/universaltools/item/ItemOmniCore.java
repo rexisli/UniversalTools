@@ -3,13 +3,13 @@ package com.rexisli.universaltools.item;
 import com.google.common.collect.Multimap;
 import com.rexisli.universaltools.OmniCoreHelper;
 import com.rexisli.universaltools.Tags;
+import com.rexisli.universaltools.init.ModCreativeTabs;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDirt;
 import net.minecraft.block.BlockLeaves;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
@@ -40,7 +40,7 @@ public class ItemOmniCore extends Item {
     public ItemOmniCore() {
         setRegistryName(Tags.MOD_ID, "omncore");
         setTranslationKey(Tags.MOD_ID + ".omncore");
-        setCreativeTab(CreativeTabs.TOOLS);
+        setCreativeTab(ModCreativeTabs.UNIVERSALTOOLS);
         setMaxStackSize(1);
         setMaxDamage(0);
     }

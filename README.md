@@ -1,21 +1,30 @@
-## TemplateDevEnv
-_For Kotlin see [TemplateDevEnvKt](https://github.com/CleanroomMC/TemplateDevEnvKt)_
+# 通用工具 (UniversalTools)
 
-Template workspace for modding Minecraft 1.12.2. Licensed under MIT, it is made for public use.
+一个面向 Minecraft 1.12.2 整合包的辅助优化模组。
 
-This template runs on **Java 25**, **Gradle 9.2.1** + **[RetroFuturaGradle](https://github.com/GTNewHorizons/RetroFuturaGradle) 2.0.2** + **Forge 14.23.5.2847**.
+## 设计初衷
 
-With **coremod and mixin support** that is easy to configure.
+玩整合包时总会遇到一些让人头疼的小问题：繁琐重复的操作、缺失的便利功能、卡顿的体验细节。本模组的定位很简单——**针对整合包游玩过程中的常见痛点做定向优化**，让整合包更好玩、更好用、更省心。
 
-### Instructions:
+- 简化繁琐操作，把时间留给真正的游戏内容
+- 补齐体验细节，减少不必要的来回折腾
+- 以整合包场景为导向，开箱即用，易于集成
 
-1. Click `use this template` at the top.
-2. Clone the repository that you have created with this template to your local machine.
-3. Make sure IDEA is using Java 25 for Gradle before you sync the project. Verify this by going to IDEA's `Settings > Build, Execution, Deployment > Build Tools > Gradle > Gradle JVM`.
-4. Open the project folder in IDEA. When prompted, click "Load Gradle Project" as it detects the `build.gradle`, if you weren't prompted, right-click the project's `build.gradle` in IDEA, select `Link Gradle Project`, after completion, hit `Refresh All` in the gradle tab on the right.
-5. Run gradle tasks such as `runClient` and `runServer` in the IDEA gradle tab, or use the auto-imported run configurations like `1. Run Client`.
+## 环境要求
 
-### Notes:
-- Dependencies script in [gradle/scripts/dependencies.gradle](gradle/scripts/dependencies.gradle), explanations are commented in the file.
-- Publishing script in [gradle/scripts/publishing.gradle](gradle/scripts/publishing.gradle).
-- When writing Mixins on IntelliJ, it is advisable to use latest [MinecraftDev Fork for RetroFuturaGradle](https://github.com/eigenraven/MinecraftDev/releases).
+- Minecraft 1.12.2 + Forge 14.23.5.2847
+- Java 25（开发环境）
+
+## 使用
+
+将模组文件放入整合包的 `mods` 目录即可。
+
+## 构建
+
+```bash
+./gradlew build
+```
+
+## 许可
+
+[MIT](LICENSE)

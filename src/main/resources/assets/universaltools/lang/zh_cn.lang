@@ -1,7 +1,8 @@
+itemGroup.universaltools=通用工具
 key.categories.universaltools=通用工具
-key.universaltools.open_panel=打开面板(神核/维度)
+key.universaltools.open_panel=打开面板(CPU0/维度)
 
-item.universaltools.omncore.name=神核
+item.universaltools.omncore.name=CPU0
 
 omncore.tooltip.damage=伤害
 omncore.tooltip.speed=速度
@@ -13,7 +14,7 @@ omncore.ability.axe=斧
 omncore.ability.shovel=锹
 omncore.ability.hoe=锄
 omncore.ability.shears=剪刀
-omncore.gui.title=神核设置
+omncore.gui.title=CPU0设置
 omncore.gui.damage=伤害
 omncore.gui.attack_speed=攻击速度
 omncore.gui.dig_speed=破坏速度(0=秒破)
