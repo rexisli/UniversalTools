@@ -1,0 +1,44 @@
+key.categories.universaltools=Universal Tools
+key.universaltools.open_panel=Open Panel (OmniCore/Dimension)
+
+item.universaltools.omncore.name=OmniCore
+
+omncore.tooltip.damage=Damage
+omncore.tooltip.speed=Speed
+omncore.tooltip.keep=Keep on Death
+omncore.tooltip.magnet=Magnet (auto-collect drops)
+omncore.tooltip.armor=Armor
+omncore.tooltip.tool=Tool
+omncore.ability.axe=Axe
+omncore.ability.shovel=Shovel
+omncore.ability.hoe=Hoe
+omncore.ability.shears=Shears
+omncore.gui.title=OmniCore Settings
+omncore.gui.damage=Damage
+omncore.gui.attack_speed=Attack Speed
+omncore.gui.dig_speed=Dig Speed (0=Instant)
+omncore.gui.armor=Armor
+omncore.gui.abilities=Abilities
+omncore.gui.enchant_config=Enchant Config
+omncore.gui.on=ON
+omncore.gui.off=OFF
+omncore.gui.keep_on=Keep: ON
+omncore.gui.keep_off=Keep: OFF
+omncore.gui.magnet_on=Magnet: ON
+omncore.gui.magnet_off=Magnet: OFF
+omncore.gui.save=Save
+omncore.gui.back=Back
+omncore.gui.enchant_title=Enchantment Config
+omncore.gui.enchant_name=Enchantment
+omncore.gui.level=Level
+
+gui.universaltools.title=Dimension Control
+gui.universaltools.current_time=Current Time
+gui.universaltools.lock_time=Lock Time
+gui.universaltools.unlock_time=Unlock Time
+gui.universaltools.lock_weather=Lock Weather
+gui.universaltools.unlock_weather=Unlock Weather
+gui.universaltools.teleport=Teleport to Flat Dimension
+gui.universaltools.return=Return to Previous Location
+
+universaltools.config.title=Universal Tools Config
